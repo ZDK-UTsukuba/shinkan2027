@@ -85,7 +85,7 @@ try {
   await writeFile(join(assets, "activities.json"), "{}");
   const redirects = Object.entries(data.redirects).map(
     ([old, id]) =>
-      "/orgs/" + old + " " + (id ? "/orgs/" + id : "/unlisted") + " 301",
+      "/orgs/" + old + " " + (id ? "/orgs/" + id : "/unlisted") + " 302",
   );
   await writeFile(join(assets, "_redirects"), redirects.join("\n") + "\n");
   for (const hash of new Set(
