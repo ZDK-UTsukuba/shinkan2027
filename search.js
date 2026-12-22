@@ -153,7 +153,9 @@
     fetch("/activities.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : {}))
       .then((data) => {
-        for (const text of data[events.dataset.key] ?? []) {
+        const key = events.dataset.key;
+        if (!Object.hasOwn(data, key)) return;
+        for (const text of data[key]) {
           if (typeof text !== "string") continue;
           const p = document.createElement("p");
           p.textContent = text;
