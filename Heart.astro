@@ -29,6 +29,16 @@ const { id } = Astro.props;
     cursor: pointer;
     pointer-events: auto;
   }
+  /* Keep the 2026 icon size, with a larger touch target. */
+  .heart::before {
+    content: "";
+    position: absolute;
+    inset: -0.625rem;
+  }
+  .heart:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0.25rem;
+  }
   .like-line {
     aspect-ratio: 1/1;
     color: #aba29d;
