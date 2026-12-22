@@ -29,4 +29,4 @@ node preview.mjs /path/to/demo
 - 一覧には検索用の文字列を含め、半日ごとの並べ替え、絞り込み、同一オリジンの `favoriteGroups` 移行をブラウザで行います。`_redirects` の転送ルールを処理できる配信先を想定します。未掲載の旧 URL にはその理由を表示しません。
 - 紹介文は Markdown を HTML に変換して許可項目に絞ります。外部埋め込みは無効です。運営画面にはエスケープした原文と差分を表示します。告知は `activities.json` から独立して読み込み、取得に失敗したときも紹介文を表示します。
 - 2026年度の Header、Heart、Search、Card、Layout、詳細、案内ページと CSS を2027年用に調整しました。既存の色、書体、縦書き、モバイル表示を維持し、フォントはビルドに含めます。前年の計測タグや旧年度の告知は含めません。
-- ソースのライセンスは [LICENCE](LICENCE) を参照してください。ロゴ等は別管理です。既定では `../shinkan2026/public` を参照します。`BRAND_DIR` に `logo.svg`、`logo_horizontal.svg`、`favicon.svg` のあるディレクトリを指定できます。本公開前に制作主体の表記と素材の利用許諾を確認してください（U17）。
+- ソースのライセンスは [LICENCE](LICENCE) を参照してください。ロゴ等は別管理です。既定では `../shinkan2026/public` を参照し、単独で取得した場合は同じ素材のある `public/` を使います。`BRAND_DIR` に `logo.svg`、`logo_horizontal.svg`、`favicon.svg` のあるディレクトリを指定できます。本公開前に制作主体の表記と素材の利用許諾を確認してください（U17）。

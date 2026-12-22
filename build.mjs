@@ -10,6 +10,7 @@ import {
   rm,
   cp,
 } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,7 +30,7 @@ const data = validate(
   slots,
 );
 // Container root is read-only. Keep the build on disk under /app,
- // where Astro can still resolve /app/node_modules.
+// where Astro can still resolve /app/node_modules.
 const cwd = process.cwd();
 const temp = await mkdtemp(join(resolve(process.env.SHINKAN_STAGE || here), ".stage-"));
 const output = demo ? join(here, "demo-dist") : join(dir, "dist");
@@ -68,7 +69,9 @@ try {
     }),
   );
   // The artwork is supplied separately from the licensed source (U17).
-  const brand = process.env.BRAND_DIR || resolve(here, "../shinkan2026/public");
+  const previous = resolve(here, "../shinkan2026/public");
+  const brand = process.env.BRAND_DIR ||
+    (existsSync(join(previous, "logo.svg")) ? previous : join(here, "public"));
   for (const asset of ["logo.svg", "logo_horizontal.svg", "favicon.svg"])
     await copyFile(join(brand, asset), join(assets, asset));
   await copyFile(join(here, "search.js"), join(assets, "search.js"));
