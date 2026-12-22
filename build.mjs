@@ -65,7 +65,9 @@ try {
       slots,
       notice: demo
         ? "新歓Web 2027 の動作確認用ページです。掲載している団体と活動内容は架空のものです。"
-        : "",
+        : process.argv[3] === "--live-demo"
+          ? "動作確認用です。架空の団体と、掲載資格を確認中の団体を含む実験用の承認済み情報を表示しています。"
+          : "",
     }),
   );
   // The artwork is supplied separately from the licensed source (U17).

@@ -1,7 +1,17 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, extname, resolve } from "node:path";
-const base = process.argv[2] && resolve(process.argv[2]);
+import { isIPv4 } from "node:net";
+const live = process.argv[2] === "--live-demo";
+const base = !live && process.argv[2] && resolve(process.argv[2]);
+const host = (live && process.argv[4]) || "127.0.0.1";
+if (!isIPv4(host) || !/^(127\.0\.0\.1$|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(host))
+  throw Error("ローカルまたは LAN の IPv4 アドレスを指定してください");
+let demo;
+if (live) {
+  const { watchDemo } = await import("./live-demo.mjs");
+  demo = await watchDemo(process.argv[3], "http://" + host + ":4321");
+}
 const types = {
   ".js": "text/javascript",
   ".svg": "image/svg+xml",
@@ -12,9 +22,14 @@ const types = {
   ".jpg": "image/jpeg",
   ".json": "application/json",
 };
-createServer(async (req, res) => {
+async function handle(req, res) {
   try {
-    let root = "demo-dist";
+    if (demo && req.headers.host !== req.socket.localAddress + ":4321" &&
+        !(req.socket.localAddress === "127.0.0.1" && req.headers.host === "localhost:4321")) {
+      res.writeHead(403).end();
+      return;
+    }
+    let root = demo ? demo().root : "demo-dist";
     if (base) {
       const id = await readFile(join(base, "current-2027"), "utf8");
       if (!/^[1-9]\d*$/.test(id)) throw Error();
@@ -55,4 +70,7 @@ createServer(async (req, res) => {
     res.writeHead(404);
     res.end("Not found");
   }
-}).listen(4321, "127.0.0.1", () => console.log("http://127.0.0.1:4321"));
+}
+for (const address of new Set(["127.0.0.1", host])) {
+  createServer(handle).listen(4321, address, () => console.log("http://" + address + ":4321"));
+}
