@@ -1,6 +1,6 @@
 // Only loaded by the explicit local preview command. No access from public builds.
 import { DatabaseSync } from "node:sqlite";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile, appendFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { execFile } from "node:child_process";
@@ -65,7 +65,8 @@ async function buildPreview({ data, activities, images }, site) {
       env: { ...process.env, SITE_URL: site },
     });
     await writeFile(join(root, "activities.json"), JSON.stringify(activities));
-    return { dir, root };
+    await appendFile(join(root, "search.js"), await readFile(join(here, "demo-refresh.js")));
+    return { dir, root, ids: data.organizations.map((org) => org.id) };
   } catch (error) {
     await rm(dir, { recursive: true, force: true });
     throw error;
@@ -97,9 +98,9 @@ export async function watchDemo(path, site) {
         return;
       }
       const previous = current;
-      current = next;
+      current = { ...next, version: Date.now().toString() };
       lastContent = content;
-      console.log(new Date().toISOString(), "プレビュー更新", state.data.organizations.length, "団体");
+      console.log(new Date().toISOString(), "プレビュー更新", next.ids.length, "団体");
       if (previous) setTimeout(() => rm(previous.dir, { recursive: true, force: true })
         .catch(() => console.warn("旧プレビューの削除に失敗しました")), 15000).unref();
     }

@@ -29,6 +29,12 @@ async function handle(req, res) {
       res.writeHead(403).end();
       return;
     }
+    if (demo && req.url === "/demo-version") {
+      const { version, ids } = demo();
+      res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+      res.end(JSON.stringify({ version, ids }));
+      return;
+    }
     let root = demo ? demo().root : "demo-dist";
     if (base) {
       const id = await readFile(join(base, "current-2027"), "utf8");
