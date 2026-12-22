@@ -1,0 +1,178 @@
+---
+
+import { Icon } from "astro-icon/components";
+
+
+const Links = [
+  {
+    href: "/",
+    text: "サークルを探す",
+    icon: "ri:search-line",
+  },
+  {
+    href: "/about",
+    text: "新歓Webについて",
+    icon: "ri:question-line",
+  },
+  // {
+  //   href: "/faq",
+  //   text: "よくある質問",
+  // },
+];
+---
+
+<header role="banner">
+  <div class="side-bar">
+    <div class="menu">
+      <a href="/" class="logo">
+        <img src="/logo.svg" alt="新歓祭のロゴ" width="60" height="188" class="logo-vertical" />
+        <img src="/logo_horizontal.svg" alt="新歓祭のロゴ" width="150.4" height="48" class="logo-horizontal" />
+      </a>
+      <nav>
+        <ul>
+          {
+            Links.map((link) => {
+              const isCurrent = Astro.url.pathname.replace(/(?<!^)\/$/, "") === link.href;
+              return (
+                <li class:list={[{ current: isCurrent }]}>
+                  <a href={link.href} aria-current={isCurrent ? "page" : "false"}>
+                    <Icon name={link.icon} aria-hidden />
+                    {link.text}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+    </div>
+    <aside>
+      筑波大学の新入生の皆さん、ご入学おめでとうございます。本サイトでは、この春新歓活動を行う大学公認団体についての情報を提供しています。本サイトは、「Webページ学生委員会」からの依頼により、筑波大学の公的な学生代表組織である「筑波大学
+      全学学類・専門学群・総合学域群代表者会議」が開発しています。
+    </aside>
+  </div>
+</header>
+
+<style>
+  header {
+    width: 185px;
+  }
+  .side-bar {
+    min-width: 185px;
+    position: fixed;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row-reverse;
+    gap: 2rem;
+  }
+  aside {
+    writing-mode: vertical-rl;
+    max-height: min(37.5rem, calc(100dvh - 5rem));
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 140%;
+  }
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    font-weight: 700;
+  }
+  .logo {
+    display: block;
+  }
+  .logo-vertical {
+    display: block;
+  }
+  .logo-horizontal {
+    display: none;
+  }
+  nav {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    writing-mode: vertical-rl;
+    align-items: center;
+    gap: 1rem;
+  }
+  @media screen and (max-height: 850px) {
+    nav {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: center;
+    }
+  }
+  ul {
+    display: contents;
+  }
+  li > a {
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    transition: all 0.2s;
+  }
+  li > a:hover {
+    color: var(--accent-dimmed);
+  }
+  .current {
+    color: var(--accent);
+  }
+  [data-icon] {
+    width: 1em;
+    height: 1em;
+  }
+  @media screen and (max-width: 670px),
+    screen and (max-height: 615px),
+    screen and (max-width: 1250px) and (max-height: 552px) {
+    header {
+      width: 100%;
+      padding-block: 1.25rem;
+      max-width: 1120px;
+      padding-inline: min(1.25rem, 4.75vw);
+      margin-inline: auto;
+    }
+    .side-bar {
+      position: static;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    aside {
+      writing-mode: initial;
+      max-height: initial;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 140%;
+    }
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-weight: 700;
+    }
+    .logo {
+      width: fit-content;
+    }
+    .logo-vertical {
+      display: none;
+    }
+    .logo-horizontal {
+      display: block;
+    }
+    nav {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto auto;
+      writing-mode: initial;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+  }
+  @media screen and (max-height: 615px) and (min-width: 670px) {
+    nav {
+      display: flex;
+      flex-direction: row;
+    }
+  }
+</style>

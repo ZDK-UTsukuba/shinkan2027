@@ -1,0 +1,151 @@
+---
+import Layout from '../Layout.astro'
+---
+<Layout pageName="新歓祭・新歓Webについて">
+  <article class="container">
+    <hgroup class="title-line">
+      <h1>新歓Webについて</h1>
+    </hgroup>
+    <section>
+      <p>本サイトでは、新歓祭や新歓活動を行う大学公認団体についての情報を提供しています。</p>
+      <p>団体一覧での並び順については公平性の観点から半日に1回順序をランダムに並び替えています。</p>
+      <section>
+        <h2>お気に入り機能について</h2>
+        <p>
+          お気に入りの団体情報は、ウェブブラウザ内に保存されます。どの団体をお気に入りに入れているかなどは他のウェブサイトやアプリケーションと共有されません。
+        </p>
+        <p>
+          また、お気に入りした団体の一覧を確認したり、お気に入りの情報をすべて削除したい場合は、以下のボタンをクリックしてください。
+        </p>
+        <div class="button-wrapper">
+          <a href="/?f=1" class="button" id="faves-view">お気に入りした団体一覧を確認する</a>
+          <button class="button" id="faves-delete">お気に入り情報をすべて削除する</button>
+        </div>
+      </section>
+      </section>
+<section><h2>ソースコードについて</h2>
+<p>このサイトは <a href="https://github.com/ZDK-UTsukuba/shinkan2026">新歓Web 2026</a> をもとに開発しています。</p></section>
+</article>
+<style>
+    .title-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-block: 1rem;
+    }
+    .pamphlet {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-block: 2rem;
+    }
+    .pamphlet img {
+      display: block;
+      max-width: min(300px, 80vw);
+      height: auto;
+      margin-block-end: 1rem;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      padding-block: 0 0.1em;
+      border-block-end: 1px solid hsla(210, 18%, 87%, 1);
+      border-inline-start: 0.25em solid var(--accent);
+      padding-inline-start: 1ch;
+      margin-block: 2rem 1rem;
+    }
+    h3 {
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-block: 1.75rem 1rem;
+    }
+    section p {
+      margin-block: 0 1rem;
+    }
+    section a {
+      background-color: transparent;
+      color: var(--link);
+      text-decoration: underline;
+      word-break: break-word;
+      transition: all 0.2s;
+    }
+    section a:hover {
+      color: var(--link-hover);
+    }
+    section a.tel {
+      color: #666;
+    }
+    .contacts dl {
+      display: grid;
+      grid-template-rows: auto auto;
+      place-content: center start;
+      gap: 0.35rem 1rem;
+    }
+    .contacts dt {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      grid-column: 1 / 2;
+      font-weight: bold;
+    }
+    .contacts dd {
+      grid-column: 2 / 3;
+    }
+    .contacts dd a {
+      background-color: transparent;
+      color: var(--link);
+      text-decoration: underline;
+      word-break: break-word;
+      transition: all 0.2s;
+    }
+    .contacts dd a:hover {
+      color: var(--link-hover);
+    }
+    .contacts .info-wrapper {
+      display: contents;
+    }
+    .contacts [data-icon] {
+      width: 1.2em;
+      height: 1.2em;
+    }
+    section .button {
+      display: inline-block;
+      font-size: 1rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0.25em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    section .button:hover {
+      color: #ccc;
+      background: var(--accent-dimmed);
+    }
+    .button-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-block: 2rem;
+    }
+    @media screen and (max-width: 670px) {
+      .contacts dt {
+        grid-column: none;
+        padding-block: 0.1rem;
+      }
+      .contacts dd {
+        grid-column: none;
+        padding-block: 0.1rem;
+      }
+      .contacts .info-wrapper {
+        display: block;
+      }
+    }
+  </style></Layout>

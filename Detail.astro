@@ -1,0 +1,343 @@
+---
+import {Icon} from 'astro-icon/components'
+import Layout from '../../Layout.astro'
+import Heart from '../../Heart.astro'
+import {organizations} from '../../data.json'
+import '@splidejs/splide/css'
+import '../../md-content.css'
+import {marked} from 'marked'
+import sanitize from 'sanitize-html'
+export function getStaticPaths(){return organizations.map(org=>({params:{id:org.id},props:org}))}
+const org=Astro.props,a=org.attributes
+const description=sanitize(marked.parse(a.description,{breaks:true,async:false}),{
+ allowedTags:['p','br','ul','ol','li','strong','em','code','pre','blockquote','h2','h3','h4','del','a','hr'],
+ allowedAttributes:{a:['href','rel']},allowedSchemes:['https'],allowProtocolRelative:false,
+ transformTags:{a:sanitize.simpleTransform('a',{rel:'noopener noreferrer'})}
+})
+const contactInfo=[['Webサイト','mdi:web',a.contacts_website],['X (Twitter)','ri:twitter-x-fill',a.contacts_x],['Instagram','ri:instagram-line',a.contacts_instagram],['LINE','ri:line-line',a.contacts_line],['E-mail','material-symbols:mail-outline',a.contacts_email]].filter(([,icon,v])=>v).map(([displayName,icon,value])=>({displayName,icon,link:displayName==='E-mail'?'mailto:'+value:value,value}))
+const displayImages=(a.images??[]).map(hash=>({url:'/images/'+hash+'.jpg'}))
+const hasMultipleImages=displayImages.length>1,hasSingleImage=displayImages.length===1
+const tagTexts=a.tags??[]
+const tags=tagTexts.map(display_string=>({display_string}))
+---
+<Layout pageName={a.name} description={a.short_description} photo={a.images?.[0]}>
+<article
+    class="container"
+    data-pagefind-body
+    data-pagefind-filter={`id[data-org-id], category:${org.attributes.type}`}
+    data-org-id={org.id}>
+    <div class="pagefind-meta" data-pagefind-ignore>
+      <span data-pagefind-meta="kana">{org.attributes.name_kana}</span>
+      <span data-pagefind-meta="keywords">{tagTexts.join(" ")}</span>
+    </div>
+    <a href="/" class="back" data-pagefind-ignore="all">一覧へ戻る</a>
+    <div class="title-line">
+      <h1 class="name" data-pagefind-weight="10">{org.attributes.name}</h1>
+      <Heart id={org.id} />
+    </div>
+    {
+      hasMultipleImages && (
+        <>
+          <section
+            id="main-carousel"
+            class="splide"
+            data-pagefind-ignore="all"
+            aria-label={`${org.attributes.name}の活動写真。メインのスライダー`}>
+            <div class="splide__track">
+              <ul class="splide__list">
+                {
+                  displayImages.map((image) => (
+                    <li class="splide__slide">
+                      <img
+                        src={image.url}
+                        alt={`${org.attributes.name}の活動写真`}
+                      />
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </section>
+          <section
+            id="thumbnail-carousel"
+            class="splide"
+            data-pagefind-ignore="all"
+            aria-label={`サムネイルスライダー。各サムネイルをクリックすると、メインのスライダーが切り替わります`}>
+            <div class="splide__track">
+              <ul class="splide__list">
+                {
+                  displayImages.map((image) => (
+                    <li class="splide__slide">
+                      <img
+                        src={image.url}
+                        alt={`${org.attributes.name}の活動写真`}
+                      />
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </section>
+        </>
+      )
+    }
+    {
+      hasSingleImage && (
+        <section class="single-image" data-pagefind-ignore="all" aria-label={`${org.attributes.name}の活動写真`}>
+          <img
+            src={displayImages[0].url}
+            alt={`${org.attributes.name}の活動写真`}
+          />
+        </section>
+      )
+    }
+    <section id="events" data-key={org.id} hidden><h2>新歓の予定</h2></section>
+<section class="description md-content" data-pagefind-weight="2" set:html={description} />
+    <span class="separator"></span>
+    <section class="activity_date" hidden={!a.activity_date}>
+      <h2>活動時間</h2>
+      <p>{org.attributes.activity_date}</p>
+    </section>
+    <section class="activity_location" hidden={!a.activity_location}>
+      <h2>活動場所</h2>
+      <p>{org.attributes.activity_location}</p>
+    </section>
+    <section class="contacts" hidden={!contactInfo.length} data-pagefind-ignore>
+      <h2>連絡先・SNS等</h2>
+      <address>
+        <dl>
+          {
+            contactInfo.map((info) => (
+              <div class="info-wrapper">
+                <>
+                  <dt>
+                    <Icon name={info.icon} aria-hidden /> {info.displayName}
+                  </dt>
+                  <dd>
+                    <a href={info.link} target="_blank" rel="noopener">
+                      {info.value}
+                    </a>
+                  </dd>
+                </>
+              </div>
+            ))
+          }
+        </dl>
+      </address>
+    </section>
+    <section class="keywords" hidden={!tags.length} data-pagefind-weight="8">
+      <h2>キーワード</h2>
+      <ul>
+        {
+          tags &&
+            tags.map((tag) => (
+              <li>
+                <a href={`/?q=${encodeURIComponent(tag.display_string)}`}>{tag.display_string}</a>
+              </li>
+            ))
+        }
+      </ul>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .back {
+    display: inline-block;
+    font-size: 1rem;
+    opacity: 0.6;
+    margin-block-end: 1rem;
+  }
+  .pagefind-meta {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .back::before {
+    content: "← ";
+  }
+  .title-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-block: 1rem;
+  }
+  .name {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+  .description {
+    padding-block: 1rem;
+  }
+  .separator {
+    display: block;
+    width: 4rem;
+    height: 3px;
+    border-radius: 1rem;
+    background: black;
+    opacity: 0.3;
+    margin-block: 2.5rem;
+    margin-inline: auto;
+  }
+  section {
+    margin-block: 1.25rem;
+  }
+  section h2 {
+    font-weight: bold;
+    margin-block-end: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  section h3 {
+    font-weight: bold;
+    margin-block-end: 0.5rem;
+  }
+  .contacts dl {
+    display: grid;
+    grid-template-rows: auto auto;
+    place-content: center start;
+    gap: 0.35rem 1rem;
+  }
+  .contacts dt {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    grid-column: 1 / 2;
+    font-weight: bold;
+  }
+  .contacts dd {
+    grid-column: 2 / 3;
+  }
+  .contacts dd a {
+    background-color: transparent;
+    color: var(--link);
+    text-decoration: underline;
+    word-break: break-word;
+    transition: all 0.2s;
+  }
+  .contacts dd a:hover {
+    color: var(--link-hover);
+  }
+  .contacts .info-wrapper {
+    display: contents;
+  }
+  .contacts [data-icon] {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  @media screen and (max-width: 670px) {
+    .contacts dt {
+      grid-column: none;
+      padding-block: 0.1rem;
+    }
+    .contacts dd {
+      grid-column: none;
+      padding-block: 0.1rem;
+    }
+    .contacts .info-wrapper {
+      display: block;
+    }
+  }
+  .keywords ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+  .keywords ul li {
+    background-color: transparent;
+    color: var(--link);
+    text-decoration: underline;
+    transition: all 0.2s;
+  }
+  .keywords ul li:hover {
+    color: var(--link-hover);
+  }
+  .keywords ul li::before {
+    content: "#";
+  }
+  .splide {
+    margin-block: initial;
+  }
+  #main-carousel {
+    padding-block: 1rem;
+  }
+  #main-carousel .splide__slide img,
+  .single-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .single-image {
+    padding-block: 1rem;
+  }
+  #thumbnail-carousel {
+    padding-block-end: 1rem;
+  }
+  #thumbnail-carousel .splide__list {
+    justify-content: center;
+  }
+  #thumbnail-carousel .splide__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .splide__slide {
+    opacity: 0.6;
+  }
+  .splide__slide.is-active {
+    opacity: 1;
+  }
+  .map-container {
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .map-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  }
+</style>
+
+<script>
+  import Splide from "@splidejs/splide";
+
+  const mainCarousel = document.querySelector<HTMLElement>("#main-carousel");
+  const thumbnailCarousel = document.querySelector<HTMLElement>("#thumbnail-carousel");
+
+  if (mainCarousel && thumbnailCarousel) {
+    const main = new Splide(mainCarousel, {
+      type: "fade",
+      heightRatio: 9 / 16,
+      rewind: true,
+      pagination: false,
+      arrows: true,
+    });
+
+    const thumbnails = new Splide(thumbnailCarousel, {
+      fixedWidth: 100,
+      fixedHeight: 60,
+      perPage: 4,
+      gap: 10,
+      rewind: true,
+      pagination: false,
+      isNavigation: true,
+      arrows: false,
+      breakpoints: {
+        600: {
+          fixedWidth: 60,
+          fixedHeight: 44,
+        },
+      },
+    });
+    main.sync(thumbnails);
+    main.mount();
+    thumbnails.mount();
+  }
+</script>

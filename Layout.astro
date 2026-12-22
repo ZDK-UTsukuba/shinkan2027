@@ -1,0 +1,73 @@
+---
+import Header from "./Header.astro"
+import data from './data.json'
+import './reset.css'
+import './global.css'
+import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-700.css'
+import '@fontsource/noto-sans-jp/400.css'
+import '@fontsource/noto-sans-jp/700.css'
+const {pageName,description,photo}=Astro.props
+const site='筑波大学 新歓Web '+data.year
+const title=pageName?pageName+' - '+site:site
+const summary=description||'筑波大学の新歓情報をまとめたWebサイトです。'
+---
+<!doctype html><html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<title>{title}</title>
+<meta name="description" content={summary}/>
+<meta property="og:site_name" content={site}/>
+<meta property="og:locale" content="ja_JP"/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={summary}/>
+<meta property="og:url" content={Astro.url}/>
+{photo&&<meta property="og:image" content={new URL('/images/'+photo+'.jpg',Astro.site).href}/>}
+<script is:inline defer src="/search.js"></script>
+</head>
+<body>
+{data.notice&&<div class="notice-bar">{data.notice}</div>}
+<div class="root container">
+      <Header />
+      <main data-redirects={JSON.stringify(data.redirects)}><p class="container" id="message" role="status" hidden></p>
+        <slot />
+      </main>
+    </div>
+    <style>
+      .notice-bar {
+        background-color: #fff3cd;
+        color: #856404;
+        text-align: center;
+        padding: 0.75rem;
+        width: 100%;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+      .root {
+        display: flex;
+        flex-direction: row-reverse;
+        width: 100%;
+        min-height: 100dvh;
+        padding-block: 3.75rem;
+        gap: min(3rem, 3vw);
+      }
+      main {
+        flex: 1; min-width:0; overflow-wrap:anywhere;
+      }
+      @media screen and (max-width: 670px),
+        screen and (max-height: 615px),
+        screen and (max-width: 1250px) and (max-height: 552px) {
+        .root {
+          flex-direction: column;
+          padding-block: 0 3.75rem;
+          gap: 0.5rem;
+          max-width: initial;
+          padding-inline: 0;
+          margin-inline: 0;
+        }
+      }
+    </style>
+  </body>
+</html>

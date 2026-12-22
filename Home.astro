@@ -1,0 +1,41 @@
+---
+import Layout from '../Layout.astro'
+import Card from '../Card.astro'
+import Search from '../Search.astro'
+import {organizations,slots} from '../data.json'
+---
+<Layout>
+<Search/>
+<div class="container">
+<p class="notfound" id="empty" role="status" hidden={organizations.length>0}>該当する団体が見つかりませんでした</p>
+<section class="grid">{organizations.map(org=><Card org={org}/>)}</section>
+{slots.length>0&&<div><h2>タイムテーブル</h2>{slots.map(s=><p>{s.time}　{s.orgPageId?<a href={'/orgs/'+s.orgPageId}>{s.title}</a>:s.title}</p>)}</div>}
+</div></Layout>
+<style>
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  section[hidden] {
+    display: none;
+  }
+  .notfound {
+    display: flex;
+    justify-content: center;
+    margin-block-start: 3rem;
+    opacity: 0.8;
+  }
+  .loading {
+    display: flex;
+    justify-content: center;
+    margin-block-start: 3rem;
+    opacity: 0.8;
+  }
+  .notfound[hidden] {
+    display: none;
+  }
+  .loading[hidden] {
+    display: none;
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import Heart from './Heart.astro'
+import {categories} from './contract.mjs'
+const {id,attributes:a}=Astro.props.org
+const {name,type:category,short_description}=a
+const search=[name,a.name_kana,a.description,short_description,a.activity_date,a.activity_location,...(a.tags??[])].join(' ')
+---
+<article data-id={id} data-category={category} data-words={search}>
+<a href={'/orgs/'+id} class="link">
+<div class="thumbnail">
+{a.images?.length?<img src={'/images/'+a.images[0]+'.jpg'} alt={name+'のサムネイル画像'} loading="lazy"/>:<div class="no-photo" aria-hidden="true">{name}</div>}
+</div>
+<div class="details">
+      <span class="category">{categories[category]}</span>
+      <span class="name">{name}</span>
+      <p class="description">{short_description}</p>
+    </div>
+  </a>
+  <div class="like">
+    <Heart id={id} />
+  </div>
+</article>
+
+<style>
+.no-photo {display:grid;place-items:center;text-align:center;aspect-ratio:16/9;background:#f3e9e3;color:var(--accent-dimmed);font-weight:bold;overflow:hidden;padding-inline:1rem}
+
+  article {
+    position: relative;
+    width: 100%;
+  }
+  .link {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .thumbnail {
+    border-radius: 0.75rem 0.25rem;
+    overflow: hidden;
+  }
+  .thumbnail > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    transition: 0.3s all;
+  }
+  article:hover .thumbnail > img {
+    transform: scale(1.15, 1.15);
+  }
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .category {
+    /* TODO: change color based on type */
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+  .name {
+    width: calc(100% - 2rem);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .description {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .like {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    pointer-events: none;
+  }
+  .like::before {
+    content: "";
+    display: block;
+    padding-top: calc(56.25% + 1.5rem + 17px);
+  }
+</style>
