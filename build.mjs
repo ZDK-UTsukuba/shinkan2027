@@ -62,7 +62,11 @@ try {
     join(src, "data.json"),
     JSON.stringify({
       ...data,
-      slots,
+      slots: slots.map((s) => ({
+        ...s,
+        orgPageId: s.orgPageId !== null && Object.hasOwn(data.redirects, s.orgPageId)
+          ? data.redirects[s.orgPageId] : s.orgPageId,
+      })),
       notice: demo
         ? "新歓Web 2027 の動作確認用ページです。掲載している団体と活動内容は架空のものです。"
         : process.argv[3] === "--live-demo"

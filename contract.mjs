@@ -18,7 +18,7 @@ function exact(obj, keys) {
     "項目構成",
   );
 }
-const publicKey = /^g[a-z0-9]{4,32}$/;
+const publicKey = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export function validate(data, slots = []) {
   exact(data, "year organizations redirects");
   ensure(
@@ -30,7 +30,7 @@ export function validate(data, slots = []) {
     exact(org, "id attributes");
     const { id, attributes: a } = org;
     ensure(
-      typeof id === "string" && publicKey.test(id) && !ids.has(id),
+      typeof id === "string" && id.length <= 64 && publicKey.test(id) && !ids.has(id),
       "公開 ID",
     );
     ids.add(id);
@@ -98,7 +98,9 @@ export function validate(data, slots = []) {
     ensure(
       typeof s.time === "string" &&
         typeof s.title === "string" &&
-        (s.orgPageId === null || ids.has(s.orgPageId)),
+        (s.orgPageId === null || ids.has(s.orgPageId) ||
+          (typeof s.orgPageId === "string" && Object.hasOwn(data.redirects, s.orgPageId) &&
+            ids.has(data.redirects[s.orgPageId]))),
       "出演枠の参照",
     );
   }
