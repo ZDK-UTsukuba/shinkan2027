@@ -1,0 +1,98 @@
+{
+  "year": 2027,
+  "organizations": [
+    {
+      "id": "g2027a",
+      "attributes": {
+        "name": "つくば野鳥研究会",
+        "name_kana": "つくばやちょうけんきゅうかい",
+        "type": "cultural_federation",
+        "short_description": "朝のキャンパスで、鳥の声を聞き分けてみませんか。",
+        "description": "朝のキャンパスで、鳥の声を聞き分けてみませんか。\n見学の際は、活動時間にお越しください。",
+        "activity_date": "土曜 7時",
+        "activity_location": "松美池周辺",
+        "tags": [
+          "自然観察",
+          "散歩"
+        ],
+        "contacts_website": "",
+        "contacts_email": "",
+        "contacts_x": "",
+        "contacts_instagram": "",
+        "contacts_line": "",
+        "images": []
+      }
+    },
+    {
+      "id": "g2027b",
+      "attributes": {
+        "name": "春風アンサンブル",
+        "name_kana": "はるかぜあんさんぶる",
+        "type": "artistic_union",
+        "short_description": "初めて楽器を手にする人も一緒に。",
+        "description": "初めて楽器を手にする人も一緒に。\n見学の際は、活動時間にお越しください。",
+        "activity_date": "水曜 18時",
+        "activity_location": "練習室",
+        "tags": [
+          "音楽",
+          "初心者歓迎"
+        ],
+        "contacts_website": "",
+        "contacts_email": "",
+        "contacts_x": "",
+        "contacts_instagram": "",
+        "contacts_line": "",
+        "images": []
+      }
+    },
+    {
+      "id": "g2027c",
+      "attributes": {
+        "name": "筑波サイクリングクラブ",
+        "name_kana": "つくばさいくりんぐくらぶ",
+        "type": "athletic_department",
+        "short_description": "自転車でつくばの街や田園を走ります。",
+        "description": "自転車でつくばの街や田園を走ります。\n見学の際は、活動時間にお越しください。",
+        "activity_date": "日曜 10時",
+        "activity_location": "大学会館前",
+        "tags": [
+          "自転車",
+          "アウトドア"
+        ],
+        "contacts_website": "",
+        "contacts_email": "",
+        "contacts_x": "",
+        "contacts_instagram": "",
+        "contacts_line": "",
+        "images": []
+      }
+    },
+    {
+      "id": "g2027d",
+      "attributes": {
+        "name": "ことばの庭",
+        "name_kana": "ことばのにわ",
+        "type": "general",
+        "short_description": "好きな本を持ち寄って、お茶を飲みながら話します。",
+        "description": "好きな本を持ち寄って、お茶を飲みながら話します。\n見学の際は、活動時間にお越しください。",
+        "activity_date": "金曜 17時",
+        "activity_location": "図書館",
+        "tags": [
+          "読書",
+          "交流"
+        ],
+        "contacts_website": "",
+        "contacts_email": "",
+        "contacts_x": "",
+        "contacts_instagram": "",
+        "contacts_line": "",
+        "images": []
+      }
+    }
+  ],
+  "redirects": {
+    "100": "g2027a",
+    "101": "",
+    "00001": "g2027a"
+  }
+}
