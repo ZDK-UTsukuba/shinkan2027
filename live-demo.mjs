@@ -19,15 +19,37 @@ export function snapshot(db, sample) {
   const images = new Map();
   db.exec("BEGIN");
   try {
+    const hasPaths = db.prepare("SELECT 1 FROM sqlite_master WHERE type='view' AND name='group_paths'").get();
     const groups = db.prepare(`
-      SELECT g.public_id id, s.id sid, p.content
+      SELECT ${hasPaths ? "u.slug" : "g.public_id"} id, g.id gid, s.id sid, p.content
       FROM shinkan s JOIN student_groups g ON g.id=s.group_id
+      ${hasPaths ? "JOIN group_paths u ON u.group_id=g.id" : ""}
       JOIN shinkan_pages p ON p.sid=s.id
       WHERE s.year=2027 AND s.group_id>0 AND s.response='submitted'
         AND s.eligibility IN ('eligible','checking')
         AND p.version=(SELECT max(version) FROM shinkan_pages
                        WHERE sid=s.id AND status='approved')
       ORDER BY g.id`).all();
+    const paths = new Map(groups.map(({ gid, id }) => [gid, id]));
+    const reserved = new Set(paths.values());
+    if (hasPaths) {
+      for (const { old_id, group_id } of db.prepare("SELECT old_id,group_id FROM group_redirects").all()) {
+        if (!paths.has(group_id)) continue;
+        data.redirects[old_id] = paths.get(group_id);
+        reserved.add(old_id);
+      }
+    }
+    // Platform paths take precedence over fictional fixture IDs.
+    for (const id of paths.values()) delete data.redirects[id];
+    for (const org of data.organizations) {
+      if (!reserved.has(org.id)) continue;
+      const old = org.id;
+      let n = 1;
+      do { org.id = "demo-" + old + "-" + n++; }
+      while (reserved.has(org.id) || Object.hasOwn(data.redirects, org.id));
+      for (const [key, target] of Object.entries(data.redirects))
+        if (target === old && !reserved.has(key)) data.redirects[key] = org.id;
+    }
     const feed = db.prepare(`
       SELECT r.message FROM activities a JOIN revisions r ON a.id=r.activity
       WHERE a.sid=? AND r.cancelled=0

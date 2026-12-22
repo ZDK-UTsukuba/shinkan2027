@@ -43,3 +43,29 @@ test("preview follows approvals, cancellations and eligibility without mutating 
   assert.equal(sample.organizations.length, 4);
   db.close();
 });
+
+test("custom URLs route approved activities and old links straight to the latest path", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(`
+    CREATE TABLE student_groups(id,public_id);
+    CREATE TABLE shinkan(id,group_id,year,eligibility,response);
+    CREATE TABLE shinkan_pages(sid,version,status,content);
+    CREATE TABLE images(sid,digest,jpeg);
+    CREATE TABLE activities(id,sid);
+    CREATE TABLE revisions(activity,version,message,status,cancelled);
+    CREATE VIEW group_paths AS SELECT 1 group_id, 'ramen-27' slug;
+    CREATE VIEW group_redirects AS SELECT 1 group_id,'gtest1' old_id UNION ALL SELECT 1,'ramen';
+    INSERT INTO student_groups VALUES(1,'gtest1');
+    INSERT INTO shinkan VALUES('private',1,2027,'eligible','submitted');
+    INSERT INTO activities VALUES(1,'private');
+    INSERT INTO revisions VALUES(1,1,'event','approved',0);
+  `);
+  db.prepare("INSERT INTO shinkan_pages VALUES('private',1,'approved',?)")
+    .run(JSON.stringify(sample.organizations[0].attributes));
+  const { data, activities } = snapshot(db, sample);
+  assert.equal(data.organizations.at(-1).id, "ramen-27");
+  assert.equal(data.redirects.gtest1, "ramen-27");
+  assert.equal(data.redirects.ramen, "ramen-27");
+  assert.deepEqual(activities["ramen-27"], ["event"]);
+  db.close();
+});
