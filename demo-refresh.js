@@ -8,8 +8,11 @@
       const state = await response.json();
       if (version && version !== state.version) {
         const org = location.pathname.match(/^\/orgs\/([^/]+)/);
-        if (org && !state.ids.includes(org[1])) location.replace("/");
-        else location.reload();
+        if (org && !state.ids.includes(org[1])) {
+          const { redirects } = await (await fetch("/organizations.json", { cache: "no-store" })).json();
+          const target = Object.hasOwn(redirects, org[1]) && redirects[org[1]];
+          location.replace(target ? "/orgs/" + target : "/");
+        } else location.reload();
       }
       version = state.version;
     } catch {
