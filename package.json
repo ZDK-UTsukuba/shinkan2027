@@ -1,41 +1,23 @@
 {
-  "name": "shinkan",
-  "type": "module",
-  "version": "0.0.1",
-  "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro check && node scripts/download-font.mjs && astro build && pagefind --site dist",
-    "preview": "astro preview",
-    "check": "astro check",
-    "astro": "astro",
-    "format": "prettier --write ."
-  },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/cloudflare": "^12.4.0",
-    "@astrojs/sitemap": "^3.3.0",
-    "@sentry/astro": "^9.11.0",
-    "@sentry/cloudflare": "^9.11.0",
-    "@splidejs/splide": "^4.1.4",
-    "astro": "^5.6.1",
-    "astro-google-fonts-optimizer": "^0.2.2",
-    "astro-icon": "^1.1.5",
-    "marked": "^15.0.8",
-    "pagefind": "^1.5.0-beta.1",
-    "typescript": "^5.8.3"
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/noto-sans-jp": "5.3.2",
+    "@iconify-json/material-symbols": "1.2.103",
+    "@iconify-json/mdi": "1.2.3",
+    "@iconify-json/ri": "1.2.10",
+    "@splidejs/splide": "4.1.4",
+    "astro": "5.18.2",
+    "astro-icon": "1.2.0",
+    "marked": "15.0.12",
+    "sanitize-html": "2.19.0"
   },
-  "devDependencies": {
-    "@iconify-json/jam": "^1.2.3",
-    "@iconify-json/material-symbols": "^1.2.17",
-    "@iconify-json/mdi": "^1.2.3",
-    "@iconify-json/ri": "^1.2.5",
-    "dotenv": "^16.4.7",
-    "prettier": "^3.5.3",
-    "prettier-plugin-astro": "^0.14.1",
-    "satori": "^0.12.2",
-    "satori-html": "^0.3.2",
-    "sharp": "^0.34.0",
-    "vite-plugin-arraybuffer": "^0.1.0"
-  }
+  "name": "shinkan2027",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "demo": "node build.mjs --demo",
+    "preview": "node preview.mjs",
+    "test": "node --test contract.test.mjs"
+  },
+  "private": true
 }
