@@ -1,73 +1,32 @@
-# shinkan2026
+# 筑波大学 新歓Web 2027
 
-## 概要
+[2026年版](https://shinkan-web.zdk.tsukuba.ac.jp/) の Astro コンポーネントとスタイルを引き継いだ静的サイトです。[受付・審査と公開の手順](../platform/SHINKAN2027.md) は platform 側にあります。
 
-筑波大学の公認学生団体等をまとめたサイト、「[新歓Web 2026](https://shinkan-web.zdk.tsukuba.ac.jp/)」のフロントエンドです。
+## 架空の4団体で画面を確認する
 
-## 🚀 立ち上げ方
+```sh
+npm ci
+npm test
+npm run demo
+npm run preview
+```
 
-### 前提条件
+`http://127.0.0.1:4321` を開きます。実演用の入力は `sample.json`、出力は `demo-dist/` です。実演用データと注意書きは通常の公開候補に含まれません。
 
-- [Bun](https://bun.sh/)
+## 公開候補から生成する
 
-### 手順
+platform が原稿の承認後に作成する候補フォルダーを指定します。`candidate.json` と参照する `images/<SHA-256>.jpg` が必要です。`SITE_URL` には公開サイトの URL を指定します。既定値はローカル確認用です。
 
-1.  **リポジトリをクローン:**
+```sh
+node build.mjs /path/to/release-1
+node preview.mjs /path/to/demo
+```
 
-    ```bash
-    git clone https://github.com/ZDK-UTsukuba/shinkan2026
-    cd shinkan2026
-    ```
-
-2.  **依存関係をインストール:**
-
-    ```bash
-    bun install
-    ```
-
-3.  **開発サーバーの起動:**
-
-    ```bash
-    bun run dev
-    ```
-
-    開発サーバーが `http://localhost:4321` 等で起動します。
-
-4.  **ビルド:**
-
-    ```bash
-    bun run build
-    ```
-
-## ✨ 新歓Web 2026 開発者等一覧
-
-新歓Web 2026は[全学学類・専門学群・総合学域群代表者会議 情報処理推進特別委員会](https://www.stb.tsukuba.ac.jp/~zdk/ipc)の有志によって開発されています。
-
-開発への参加をご希望の方は、本README記載の連絡先、またはGitHubのIssue・Pull Request機能を通じてお気軽にご連絡ください。
-
-- [Ryoga-exe](https://github.com/Ryoga-exe/) (フロントエンド主担当)
-- [🍏](https://x.com/ao_ringo_uni) (Webデザイン主担当)
-- [raspi0124](https://github.com/raspi0124) (バックエンド・PM・各種事務)
-- [Ekasilicon](https://www.eka.earth/) (各種事務)
-- [江波戸憧音](https://210o.net/) (OGP画像・その他広報系デザイン)
-- [にすい](https://github.com/N1su1) (広報系デザイン)
-
-## 📜 ライセンス
-
-このプロジェクトは `/src/assets/`以下や`/public/`以下に存在するファイルを除き、[GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html) (or Later)の下でライセンスされています。
-
-`/src/assets/`以下や`/public/`以下に存在するファイルについては、各ファイルの著作権者の許可無しに利用することはできません。
-
-## 📭 お問い合わせについて
-
-ご不明点やご質問等がございましたら、下記の連絡先までお気軽にお問い合わせください。
-
-全学学類・専門学群・総合学域群代表者会議 情報処理推進委員会
-
-📧 E-mail: ipc@zdk.tsukuba.ac.jp
-
-🌐 公式サイト: https://www.zdk.tsukuba.ac.jp/
-
-## 🤖 備考
-
-本READMEは生成AIによって生成されました。
+- ビルド単独では配信先を切り替えません。出力する `dist/` は新規作成します。既存の候補は上書きしません。プレビューに渡すのは `current-2027` があるディレクトリです。
+- `build.mjs` が一時ディレクトリに Astro のページ階層を組み立て、終了時に片付けます。編集対象はこのフォルダー直下の `.astro`、`.css`、`.js`、`.mjs` です。
+- `contract.mjs` で公開項目、公開 ID、転送先、出演枠などを照合します。`organizations.json` は `year`、`organizations`、`redirects` の3項目を持ちます。画像はハッシュ順の参照、タグは文字列配列です。年度番号や招待 ID、ユーザー識別子は含みません。
+- `timetable.json` は2027年度の確定前なので空です。出演枠は `{"time":"10:00","title":"演奏","orgPageId":"g2027a"}` の形で登録し、リンクが不要な場合は `orgPageId` を `null` にします。未掲載の団体を指す場合はビルドを中止します。
+- 一覧には検索用の文字列を含め、半日ごとの並べ替え、絞り込み、同一オリジンの `favoriteGroups` 移行をブラウザで行います。`_redirects` の転送ルールを処理できる配信先を想定します。未掲載の旧 URL にはその理由を表示しません。
+- 紹介文は Markdown を HTML に変換して許可項目に絞ります。外部埋め込みは無効です。運営画面にはエスケープした原文と差分を表示します。告知は `activities.json` から独立して読み込み、取得に失敗したときも紹介文を表示します。
+- 2026年度の Header、Heart、Search、Card、Layout、詳細、案内ページと CSS を2027年用に調整しました。既存の色、書体、縦書き、モバイル表示を維持し、フォントはビルドに含めます。前年の計測タグや旧年度の告知は含めません。
+- ソースのライセンスは [LICENCE](LICENCE) を参照してください。ロゴ等は別管理です。既定では `../shinkan2026/public` を参照します。`BRAND_DIR` に `logo.svg`、`logo_horizontal.svg`、`favicon.svg` のあるディレクトリを指定できます。本公開前に制作主体の表記と素材の利用許諾を確認してください（U17）。
