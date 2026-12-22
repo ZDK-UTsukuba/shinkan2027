@@ -7,7 +7,12 @@ import {organizations,slots} from '../data.json'
 <Layout>
 <Search/>
 <div class="container">
-<p class="notfound" id="empty" role="status" hidden={organizations.length>0}>該当する団体が見つかりませんでした</p>
+<div class="notfound" id="empty" hidden={organizations.length>0}>
+  {organizations.length ? <>
+    <p role="status">条件に合う団体が見つかりませんでした。</p>
+    <a href="/">検索条件をクリアして全団体を表示</a>
+  </> : <p role="status">現在、掲載中の団体はありません。</p>}
+</div>
 <section class="grid">{organizations.map(org=><Card org={org}/>)}</section>
 {slots.length>0&&<div><h2>タイムテーブル</h2>{slots.map(s=><p>{s.time}　{s.orgPageId?<a href={'/orgs/'+s.orgPageId}>{s.title}</a>:s.title}</p>)}</div>}
 </div></Layout>
@@ -21,16 +26,16 @@ import {organizations,slots} from '../data.json'
     display: none;
   }
   .notfound {
-    display: flex;
-    justify-content: center;
-    margin-block-start: 3rem;
-    opacity: 0.8;
+    display: grid;
+    gap: 0.875rem;
+    text-align: center;
+    margin-block: clamp(2rem, 6vw, 5rem);
   }
-  .loading {
-    display: flex;
-    justify-content: center;
-    margin-block-start: 3rem;
-    opacity: 0.8;
+  .notfound a {
+    color: var(--accent-dimmed);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    padding-block: 0.625rem;
   }
   .notfound[hidden] {
     display: none;
